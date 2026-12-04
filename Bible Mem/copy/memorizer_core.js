@@ -14,66 +14,12 @@ console.log("Loaded memorizer_core.js — Version 9 (Core Logic + Voice)");
 let listA = JSON.parse(localStorage.getItem("mem_list_1") || "[]");
 let listB = JSON.parse(localStorage.getItem("mem_list_2") || "[]");
 let listC = JSON.parse(localStorage.getItem("mem_list_3") || "[]");
+let foundationalList = [];
 
-let currentList = listC;
-let currentListName = "C";
+
+let currentList = [];
+let currentListName = "FOUNDATION";
 let currentVerseIndex = 0;
-
-// =====================================
-// BACKUP SYSTEM
-// =====================================
-
-function saveListWithBackup(listKey, listData) {
-
-    const existingData = localStorage.getItem(listKey);
-
-    // Save current version as backup first
-    if (existingData !== null) {
-        localStorage.setItem(
-            listKey + "_backup",
-            existingData
-        );
-
-        localStorage.setItem(
-            listKey + "_backup_time",
-            new Date().toISOString()
-        );
-    }
-
-    // Save new version
-    localStorage.setItem(
-        listKey,
-        JSON.stringify(listData)
-    );
-}
-
-function restoreFromBackup(listKey) {
-
-    const backup =
-        localStorage.getItem(listKey + "_backup");
-
-    if (!backup) {
-        alert("No backup exists.");
-        return false;
-    }
-
-    localStorage.setItem(
-        listKey,
-        backup
-    );
-
-    return true;
-}
-
-function getBackupDate(listKey) {
-
-    return (
-        localStorage.getItem(
-            listKey + "_backup_time"
-        ) || "Unknown"
-    );
-
-}
 
 // =====================================
 // DOM ELEMENTS
@@ -192,9 +138,7 @@ function speak(text) {
             console.log("English voice:", englishVoice ? englishVoice.name : "none found");
         }
     }
-u.onend = function () {
-    playBtn.textContent = "▶ Play";
-};
+
     speechSynthesis.speak(u);
 }
 
@@ -311,6 +255,7 @@ toggleVerseBtn.textContent =
     wordInput.value = "";
     wordInput.focus();
 
+    onLoadVerse(match.text, match.ref);
 }
 
 
@@ -460,27 +405,29 @@ addUserVerseBtn.addEventListener("click", () => {
 
     if (!ref || !text) return;
 
+
+
+    if (currentListName === "FOUNDATION") {
+
+        statusDisplay.textContent =
+            "Foundational verses cannot be edited.";
+
+        return;
+    }
+
+
     if (currentListName === "A") {
         listA.push({ ref, text });
-saveListWithBackup(
-    "mem_list_1",
-    listA
-);
-currentList = listA;
+        localStorage.setItem("mem_list_1", JSON.stringify(listA));
+        currentList = listA;
     } else if (currentListName === "B") {
         listB.push({ ref, text });
-saveListWithBackup(
-    "mem_list_2",
-    listB
-);
-currentList = listB;
+        localStorage.setItem("mem_list_2", JSON.stringify(listB));
+        currentList = listB;
     } else {
         listC.push({ ref, text });
-saveListWithBackup(
-    "mem_list_3",
-    listC
-);
-currentList = listC;
+        localStorage.setItem("mem_list_3", JSON.stringify(listC));
+        currentList = listC;
     }
 
     currentVerseIndex = 0;
@@ -507,7 +454,14 @@ function renderUserVerses() {
         div.innerHTML = `
             <strong>${v.ref}</strong><br>
             ${v.text}<br>
-            <button class="delete-btn" data-index="${i}">Delete</button>
+${
+currentListName === "FOUNDATION"
+? ""
+: `<button class="delete-btn"
+    data-index="${i}">
+    Delete
+   </button>`
+}
         `;
 
         userVersesDiv.appendChild(div);
@@ -517,39 +471,19 @@ function renderUserVerses() {
         btn.addEventListener("click", () => {
             let idx = btn.getAttribute("data-index");
 
-if (currentListName === "A") {
-    listA.splice(idx, 1);
-
-    saveListWithBackup(
-        "mem_list_1",
-        listA
-    );
-
-    currentList = listA;
-
-} else if (currentListName === "B") {
-
-    listB.splice(idx, 1);
-
-    saveListWithBackup(
-        "mem_list_2",
-        listB
-    );
-
-    currentList = listB;
-
-} else {
-
-    listC.splice(idx, 1);
-
-    saveListWithBackup(
-        "mem_list_3",
-        listC
-    );
-
-    currentList = listC;
-
-}
+            if (currentListName === "A") {
+                listA.splice(idx, 1);
+                localStorage.setItem("mem_list_1", JSON.stringify(listA));
+                currentList = listA;
+            } else if (currentListName === "B") {
+                listB.splice(idx, 1);
+                localStorage.setItem("mem_list_2", JSON.stringify(listB));
+                currentList = listB;
+            } else {
+                listC.splice(idx, 1);
+                localStorage.setItem("mem_list_3", JSON.stringify(listC));
+                currentList = listC;
+            }
 
             loadSelectedList();
 
@@ -563,39 +497,115 @@ if (currentList.length > 0) {
     });
 }
 
+async function loadFoundationalList() {
+
+    try {
+
+        const response =
+            await fetch(
+                "foundational_memory_verses.json"
+            );
+
+        const data =
+            await response.json();
+
+        foundationalList =
+            data.verses || [];
+
+        console.log(
+            "Loaded foundational list:",
+            foundationalList.length
+        );
+
+    } catch (err) {
+
+        console.error(
+            "Could not load foundational list:",
+            err
+        );
+
+    }
+
+}
+
 // =====================================
 // LIST SELECTOR
 // =====================================
 
+
 function loadSelectedList() {
-    listA = JSON.parse(localStorage.getItem("mem_list_1") || "[]");
-    listB = JSON.parse(localStorage.getItem("mem_list_2") || "[]");
-    listC = JSON.parse(localStorage.getItem("mem_list_3") || "[]");
 
-    const sel = listSelector.value;
+    listA =
+        JSON.parse(
+            localStorage.getItem("mem_list_1") || "[]"
+        );
 
-    if (sel === "A") {
-        currentList = listA;
-        currentListName = "A";
-    } else if (sel === "B") {
-        currentList = listB;
-        currentListName = "B";
-    } else {
-        currentList = listC;
-        currentListName = "C";
+    listB =
+        JSON.parse(
+            localStorage.getItem("mem_list_2") || "[]"
+        );
+
+    listC =
+        JSON.parse(
+            localStorage.getItem("mem_list_3") || "[]"
+        );
+
+    const sel =
+        listSelector.value;
+
+    if (sel === "FOUNDATION") {
+
+        currentList =
+            foundationalList;
+
+        currentListName =
+            "FOUNDATION";
+
+    }
+    else if (sel === "A") {
+
+        currentList =
+            listA;
+
+        currentListName =
+            "A";
+
+    }
+    else if (sel === "B") {
+
+        currentList =
+            listB;
+
+        currentListName =
+            "B";
+
+    }
+    else {
+
+        currentList =
+            listC;
+
+        currentListName =
+            "C";
+
     }
 
     currentVerseIndex = 0;
+
     renderUserVerses();
-if (currentList.length > 0) {
 
-    refInput.value = currentList[0].ref;
+    if (currentList.length > 0) {
 
-    loadVerse(currentList[0].ref);
+        refInput.value =
+            currentList[0].ref;
 
-}
+        loadVerse(
+            currentList[0].ref
+        );
 
-    if (DEV_MODE) console.log("Loaded list:", currentListName);
+    }
+
+
 }
 
 listSelector.addEventListener(
@@ -603,29 +613,39 @@ listSelector.addEventListener(
     loadSelectedList
 );
 
-// Load list C by default
-listSelector.value = "C";
-loadSelectedList();
+async function initializeMemorizer() {
+
+    await loadFoundationalList();
+
+    listSelector.value =
+        "FOUNDATION";
+
+    loadSelectedList();
+
+    updateVoiceButton();
+}
+
+initializeMemorizer();
+
+
+
+
 
 // =====================================
 // VOICE COMMANDS
 // =====================================
 
 window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
 let recognizer = null;
-
 if (window.SpeechRecognition) {
     recognizer = new SpeechRecognition();
     recognizer.continuous = true;
     recognizer.interimResults = false;
     recognizer.lang = "en-US";
-
     recognizer.onresult = (event) => {
         let transcript = event.results[event.results.length - 1][0].transcript.trim().toLowerCase();
 
         if (DEV_MODE) console.log("Voice command:", transcript);
-
         if (transcript.includes("next")) loadNextVerse();
 else if (transcript.includes("repeat")) playBtn.click();
 else if (transcript.includes("play")) playBtn.click();
@@ -642,6 +662,10 @@ else if (transcript.includes("play")) playBtn.click();
             listSelector.value = "C";
             loadSelectedList();
         }
+else if (transcript.includes("load foundational")) {
+    listSelector.value = "FOUNDATION";
+    loadSelectedList();
+}
         else if (transcript.includes("read verse")) {
             loadVerse(refInput.value.trim());
         }
@@ -649,8 +673,6 @@ else if (transcript.includes("play")) playBtn.click();
             speechSynthesis.cancel();
         }
     };
-
-
     recognizer.onerror = (event) => {
         if (DEV_MODE) console.log("Voice error:", event.error);
     };
@@ -673,9 +695,6 @@ function updateVoiceButton() {
             "🔴 Voice Control OFF";
     }
 }
-
-
-
 
 function startVoiceControl() {
     if (!recognizer) {

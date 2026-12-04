@@ -1,0 +1,130 @@
+{
+  "listName": "Foundational Christian Memory Verses",
+  "version": "1.0",
+  "copyright": {
+  },
+  "verses": [
+    {
+      "id": 1,
+      "translation": "SRV1909",
+      "ref": "Genesis 1:1",
+      "text": "EN el principio crió Dios los cielos y la tierra."
+    },
+    {
+        "id": 2,
+      "translation": "KJV",
+      "ref": "Leviticus 11:44",
+      "text": "For I the LORD your God: ye shall therefore sanctify yourselves, and ye shall be holy; for I holy: neither shall ye defile yourselves with any manner of creeping thing that creepeth upon the earth."
+    },
+    {
+      "id": 3,
+      "translation": "KJV",
+      "ref": "Isaiah 6:3",
+      "text": "And one cried unto another, and said, Holy, holy, holy, the LORD of hosts: the whole earth full of his glory."
+    },
+    {
+      "id": 4,
+      "translation": "KJV",
+      "ref": "Matthew 22:37-39",
+      "text": "Jesus said unto him, Thou shalt love the Lord thy God with all thy heart, and with all thy soul, and with all thy mind. This is the first and great commandment. And the second like unto it, Thou shalt love thy neighbour as thyself."
+    },
+    {
+      "id": 5,
+      "translation": "KJV",
+      "ref": "Matthew 28:19",
+      "text": "Go ye therefore, and teach all nations, baptizing them in the name of the Father, and of the Son, and of the Holy Ghost:"
+    },
+    {
+      "id": 6,
+      "translation": "KJV",
+      "ref": "Luke 9:23",
+      "text": "And he said to all, If any will come after me, let him deny himself, and take up his cross daily, and follow me."
+    },
+    {
+      "id": 7,
+      "translation": "Westcott-Hort Greek NT",
+      "ref": "John 1:1",
+      "text": "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος."
+    },
+    {
+      "id": 8,
+      "translation": "KJV",
+      "ref": "John 1:14",
+      "text": "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth."
+    },
+    {
+      "id": 9,
+      "translation": "SRV1909",
+      "ref": "John 3:16",
+      "text": "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna."
+    },
+    {
+      "id": 10,
+      "translation": "KJV",
+      "ref": "John 15:5",
+      "text": "I am the vine, ye the branches: He that abideth in me, and I in him, the same bringeth forth much fruit: for without me ye can do nothing."
+    },
+    {
+      "id": 11,
+      "translation": "KJV",
+      "ref": "Romans 3:23",
+      "text": "For all have sinned, and come short of the glory of God;"
+    },
+    {
+      "id": 12,
+      "translation": "KJV",
+      "ref": "Romans 3:25",
+      "text": "Whom God hath set forth a propitiation through faith in his blood, to declare his righteousness for the remission of sins that are past, through the forbearance of God;"
+    },
+
+    {
+      "id": 13,
+      "translation": "KJV",
+      "ref": "Romans 6:23",
+      "text": "For the wages of sin death; but the gift of God eternal life through Jesus Christ our Lord."
+    },
+    {
+      "id": 14,
+      "translation": "KJV",
+      "ref": "Romans 8:28",
+      "text": "And we know that all things work together for good to them that love God, to them who are the called according to purpose."
+    },
+    {
+      "id": 15,
+      "translation": "KJV",
+      "ref": "Romans 10:9",
+      "text": "That if thou shalt confess with thy mouth the Lord Jesus, and shalt believe in thine heart that God hath raised him from the dead, thou shalt be saved."
+    },
+    {
+      "id": 16,
+      "translation": "KJV",
+      "ref": "Ephesians 2:8",
+      "text": "For by grace are ye saved through faith; and that not of yourselves: the gift of God:"
+    },
+    {
+      "id": 17,
+      "translation": "KJV",
+      "ref": "Ephesians 2:10",
+      "text": "For we are his workmanship, created in Christ Jesus unto good works, which God hath before ordained that we should walk in them."
+    },
+    {
+      "id": 18,
+      "translation": "KJV",
+      "ref": "Ephesians 5:18",
+      "text": "And be not drunk with wine, wherein is excess; but be filled with the Spirit;"
+    },
+    {
+      "id": 19,
+      "translation": "KJV",
+      "ref": "Philippians 4:6-7",
+      "text": "Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus."
+    },
+    {
+      "id": 20,
+      "translation": "SRV1909",
+      "ref": "1 John 1:9",
+      "text": "Si confesamos nuestros pecados, él es fiel y justo para que nos perdone nuestros pecados, y nos limpie de toda maldad."
+    }
+  ]
+}
+
