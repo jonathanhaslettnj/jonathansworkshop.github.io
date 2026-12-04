@@ -255,7 +255,7 @@ toggleVerseBtn.textContent =
     wordInput.value = "";
     wordInput.focus();
 
-    onLoadVerse(match.text, match.ref);
+//    onLoadVerse(match.text, match.ref);
 }
 
 
