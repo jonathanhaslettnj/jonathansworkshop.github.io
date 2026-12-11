@@ -363,9 +363,6 @@ if (!reference) {
     let match = currentList.find(v => v.ref.toLowerCase() === reference.toLowerCase());
 
 if (match) {
-
-    playBtn.textContent = "■ Stop";
-
     onLoadVerse(match.text, match.ref);
 }
 
