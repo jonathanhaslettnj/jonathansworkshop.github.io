@@ -1,0 +1,130 @@
+{
+  "listName": "Foundational Christian Memory Verses",
+  "version": "1.0",
+  "copyright": {
+  },
+  "verses": [
+    {
+      "id": 1,
+      "translation": "KJV",
+      "ref": "Luke 1:26",
+      "text": "And in the sixth month the angel Gabriel was sent from God unto a city of Galilee, named Nazareth, "
+    },
+    {
+        "id": 2,
+      "translation": "KJV",
+      "ref": "Luke 1:27",
+      "text": "To a virgin espoused to a man whose name was Joseph, of the house of David; and the virgin's name was Mary."
+    },
+    {
+      "id": 3,
+      "translation": "KJV",
+      "ref": "Luke 1:31",
+      "text": "And, behold, thou shalt conceive in thy womb, and bring forth a son, and shalt call his name JESUS."
+    },
+    {
+      "id": 4,
+      "translation": "KJV",
+      "ref": "Luke 1:35",
+      "text": "And the angel answered and said unto her, The Holy Ghost shall come upon thee, and the power of the Highest shall overshadow thee: therefore also that holy thing which shall be born of thee shall be called the Son of God."
+    },
+    {
+      "id": 5,
+      "translation": "KJV",
+      "ref": "Luke 1:38",
+      "text": "And Mary said, Behold the handmaid of the Lord; be it unto me according to thy word. And the angel departed from her."
+    },
+    {
+      "id": 6,
+      "translation": "KJV",
+      "ref": "Matthew 1:18",
+      "text": "Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."
+    },
+    {
+      "id": 7,
+      "translation": "KJV",
+      "ref": "Matthew 1:20",
+      "text": "But while he thought on these things, behold, the angel of the Lord appeared unto him in a dream, saying, Joseph, thou son of David, fear not to take unto thee Mary thy wife: for that which is conceived in her is of the Holy Ghost."
+    },
+    {
+      "id": 8,
+      "translation": "KJV",
+      "ref": "Matthew 1:21",
+      "text": "And she shall bring forth a son, and thou shalt call his name JESUS: for he shall save his people from their sins."
+    },
+    {
+      "id": 9,
+      "translation": "KJV",
+      "ref": "Luke 2:1",
+      "text": "And it came to pass in those days, that there went out a decree from Caesar Augustus, that all the world should be taxed."
+    },
+    {
+      "id": 10,
+      "translation": "KJV",
+      "ref": "Luke 2:4",
+      "text": "And Joseph also went up from Galilee, out of the city of Nazareth, into Judaea, unto the city of David, which is called Bethlehem; (because he was of the house and lineage of David:)"
+    },
+    {
+      "id": 11,
+      "translation": "KJV",
+      "ref": "Luke 2:5",
+      "text": "To be taxed with Mary his espoused wife, being great with child."
+    },
+    {
+      "id": 12,
+      "translation": "KJV",
+      "ref": "Luke 2:6",
+      "text": "And so it was, that, while they were there, the days were accomplished that she should be delivered."
+    },
+
+    {
+      "id": 13,
+      "translation": "KJV",
+      "ref": "Luke 2:7",
+      "text": "And she brought forth her firstborn son, and wrapped him in swaddling clothes, and laid him in a manger; because there was no room for them in the inn."
+    },
+    {
+      "id": 14,
+      "translation": "KJV",
+      "ref": "Luke 2:8",
+      "text": "And there were in the same country shepherds abiding in the field, keeping watch over their flock by night."
+    },
+    {
+      "id": 15,
+      "translation": "KJV",
+      "ref": "Luke 2:9",
+      "text": "And, lo, the angel of the Lord came upon them, and the glory of the Lord shone round about them: and they were sore afraid."
+    },
+    {
+      "id": 16,
+      "translation": "KJV",
+      "ref": "Ephesians 2:8",
+      "text": "For by grace are ye saved through faith; and that not of yourselves: the gift of God:"
+    },
+    {
+      "id": 17,
+      "translation": "KJV",
+      "ref": "Luke 2:11",
+      "text": "For unto you is born this day in the city of David a Saviour, which is Christ the Lord."
+    },
+    {
+      "id": 18,
+      "translation": "KJV",
+      "ref": "Luke 2:13",
+      "text": "And suddenly there was with the angel a multitude of the heavenly host praising God, and saying, "
+    },
+    {
+      "id": 19,
+      "translation": "KJV",
+      "ref": "Luke 2:14",
+      "text": "Glory to God in the highest, and on earth peace, good will toward men."
+    },
+    {
+      "id": 20,
+      "translation": "KJV",
+      "ref": "Luke 2:16",
+      "text": "And they came with haste, and found Mary, and Joseph, and the babe lying in a manger."
+    }
+  ]
+}
+

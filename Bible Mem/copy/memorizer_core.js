@@ -15,7 +15,8 @@ let listA = JSON.parse(localStorage.getItem("mem_list_1") || "[]");
 let listB = JSON.parse(localStorage.getItem("mem_list_2") || "[]");
 let listC = JSON.parse(localStorage.getItem("mem_list_3") || "[]");
 let foundationalList = [];
-
+let prophecyList = [];
+let christmasList = [];
 
 let currentList = [];
 let currentListName = "FOUNDATION";
@@ -528,6 +529,52 @@ async function loadFoundationalList() {
 
 }
 
+async function loadProphecyList() {
+    try {
+        const response =
+            await fetch("prophecy.json");
+
+        const data =
+            await response.json();
+
+        prophecyList =
+            data.verses || [];
+
+        console.log(
+            "Loaded prophecy list:",
+            prophecyList.length
+        );
+    } catch (err) {
+        console.error(
+            "Could not load prophecy list:",
+            err
+        );
+    }
+}
+
+async function loadChristmasList() {
+    try {
+        const response =
+            await fetch("christmas.json");
+
+        const data =
+            await response.json();
+
+        christmasList =
+            data.verses || [];
+
+        console.log(
+            "Loaded christmas list:",
+            christmasList.length
+        );
+    } catch (err) {
+        console.error(
+            "Could not load christmas list:",
+            err
+        );
+    }
+}
+
 // =====================================
 // LIST SELECTOR
 // =====================================
@@ -553,42 +600,44 @@ function loadSelectedList() {
     const sel =
         listSelector.value;
 
-    if (sel === "FOUNDATION") {
 
-        currentList =
-            foundationalList;
+if (sel === "FOUNDATION") {
+    currentList =
+        foundationalList;
+    currentListName =
+        "FOUNDATION";
+}
+else if (sel === "PROPHECY") {
+    currentList =
+        prophecyList;
+    currentListName =
+        "PROPHECY";
+}
+else if (sel === "CHRISTMAS") {
+    currentList =
+        christmasList;
+    currentListName =
+        "CHRISTMAS";
+}
+else if (sel === "A") {
+    currentList =
+        listA;
+    currentListName =
+        "A";
+}
+else if (sel === "B") {
+    currentList =
+        listB;
+    currentListName =
+        "B";
+}
+else {
+    currentList =
+        listC;
+    currentListName =
+        "C";
+}  
 
-        currentListName =
-            "FOUNDATION";
-
-    }
-    else if (sel === "A") {
-
-        currentList =
-            listA;
-
-        currentListName =
-            "A";
-
-    }
-    else if (sel === "B") {
-
-        currentList =
-            listB;
-
-        currentListName =
-            "B";
-
-    }
-    else {
-
-        currentList =
-            listC;
-
-        currentListName =
-            "C";
-
-    }
 
     currentVerseIndex = 0;
 
@@ -616,9 +665,10 @@ listSelector.addEventListener(
 async function initializeMemorizer() {
 
     await loadFoundationalList();
+    await loadProphecyList();
+    await loadChristmasList();
 
-    listSelector.value =
-        "FOUNDATION";
+    listSelector.value = "FOUNDATION";
 
     loadSelectedList();
 

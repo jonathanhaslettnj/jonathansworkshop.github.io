@@ -1,0 +1,132 @@
+{
+  "listName": "Foundational Christian Memory Verses",
+  "version": "1.0",
+  "copyright": {
+  },
+  "verses": [
+    {
+      "id": 1,
+      "translation": "KJV",
+      "ref": "Micah 5:2",
+      "text": "But thou, Bethlehem Ephratah, though thou be little among the thousands of Judah, yet out of thee shall he come forth unto me that is to be ruler in Israel; whose goings forth have been from of old, from everlasting."
+    },
+    {
+        "id": 2,
+      "translation": "KJV",
+      "ref": "Matthew 2:1-2",
+      "text": "Now after Jesus was born in Bethlehem of Judea in the days of Herod the king, behold, wise men from the east came to Jerusalem, (2) saying, "Where is he who has been born king of the Jews? For we saw his star when it rose and have come to worship him."
+    },
+    {
+      "id": 3,
+      "translation": "KJV",
+      "ref": "Isaiah 7:14",
+      "text": "Therefore the Lord himself will give you a sign. Behold, the virgin shall conceive and bear a son, and shall call his name Immanuel."
+    },
+    {
+      "id": 4,
+      "translation": "KJV",
+      "ref": "Matthew 1:18",
+      "text": "Now the birth of Jesus Christ was on this wise: When as his mother Mary was espoused to Joseph, before they came together, she was found with child of the Holy Ghost."
+    },
+    {
+      "id": 5,
+      "translation": "KJV",
+      "ref": "Malachi 3:1",
+      "text": "Behold, I send my messenger, and he will prepare the way before me. And the Lord whom you seek will suddenly come to his temple; and the messenger of the covenant in whom you delight, behold, he is coming, says the LORD of hosts."
+    },
+    {
+      "id": 6,
+      "translation": "KJV",
+      "ref": "Matthew 11:10",
+      "text": "For this is he, of whom it is written, Behold, I send my messenger before thy face, which shall prepare thy way before thee. "
+    },
+    {
+      "id": 7,
+      "translation": "KJV",
+      "ref": "Isaiah 9:2",
+      "text": "The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."
+    },
+    {
+      "id": 8,
+      "translation": "KJV",
+      "ref": "Matthew 4:16",
+      "text": "The people which sat in darkness saw great light; and to them which sat in the region and shadow of death light is sprung up."
+    },
+    {
+      "id": 9,
+      "translation": "KJV",
+      "ref": "Isaiah 61:1-2",
+      "text": "The Spirit of the Lord GOD is upon me; because the LORD hath anointed me to preach good tidings unto the meek; he hath sent me to bind up the brokenhearted, to proclaim liberty to the captives, and the opening of the prison to them that are bound; 2 To proclaim the acceptable year of the LORD, and the day of vengeance of our God; to comfort all that mourn;"
+    },
+    {
+      "id": 10,
+      "translation": "KJV",
+      "ref": "Luke 4:18&21",
+      "text": "The Spirit of the Lord is upon me, because he hath anointed me to preach the gospel to the poor; he hath sent me to heal the brokenhearted, to preach deliverance to the captives, and recovering of sight to the blind, to set at liberty them that are bruised, 21 And he began to say unto them, This day is this scripture fulfilled in your ears."
+    },
+    {
+      "id": 11,
+      "translation": "KJV",
+      "ref": "Psalm 22:16",
+      "text": "For dogs have compassed me: the assembly of the wicked have inclosed me: they pierced my hands and my feet."
+    },
+    {
+      "id": 12,
+      "translation": "KJV",
+      "ref": "John 19:34",
+      "text": "But one of the soldiers with a spear pierced his side, and forthwith came there out blood and water."
+    },
+
+    {
+      "id": 13,
+      "translation": "KJV",
+      "ref": "Psalm 22:18",
+      "text": "They part my garments among them, and cast lots upon my vesture."
+    },
+    {
+      "id": 14,
+      "translation": "KJV",
+      "ref": "John 19:23-24",
+      "text": "23 Then the soldiers, when they had crucified Jesus, took his garments, and made four parts, to every soldier a part; and also his coat: now the coat was without seam, woven from the top throughout.
+ 24 They said therefore among themselves, Let us not rend it, but cast lots for it, whose it shall be: that the scripture might be fulfilled, which saith, They parted my raiment among them, and for my vesture they did cast lots. These things therefore the soldiers did."
+    },
+    {
+      "id": 15,
+      "translation": "KJV",
+      "ref": "Zechariah 11:12",
+      "text": "And I said unto them, If ye think good, give me my price; and if not, forbear. So they weighed for my price thirty pieces of silver."
+    },
+    {
+      "id": 16,
+      "translation": "KJV",
+      "ref": "Matthew 26:15",
+      "text": "And said unto them, What will ye give me, and I will deliver him unto you? And they covenanted with him for thirty pieces of silver."
+    },
+    {
+      "id": 17,
+      "translation": "KJV",
+      "ref": "Psalm 16:10",
+      "text": "For thou wilt not leave my soul in hell; neither wilt thou suffer thine Holy One to see corruption."
+    },
+    {
+      "id": 18,
+      "translation": "KJV",
+      "ref": "Acts 2:31&32",
+      "text": "He seeing this before spake of the resurrection of Christ, that his soul was not left in hell, neither his flesh did see corruption.
+ 32 This Jesus hath God raised up, whereof we all are witnesses."
+    },
+    {
+      "id": 19,
+      "translation": "KJV",
+      "ref": "Zechariah 9:9",
+      "text": "Rejoice greatly, O daughter of Zion; shout, O daughter of Jerusalem: behold, thy King cometh unto thee: he is just, and having salvation; lowly, and riding upon an ass, and upon a colt the foal of an ass."
+    },
+    {
+      "id": 20,
+      "translation": "KJV",
+      "ref": "Matthew 21:4-5",
+      "text": "All this was done, that it might be fulfilled which was spoken by the prophet, saying, 5 Tell ye the daughter of Sion, Behold, thy King cometh unto thee, meek, and sitting upon an ass, and a colt the foal of an ass."
+    }
+  ]
+}
+
