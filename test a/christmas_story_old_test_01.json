@@ -1,0 +1,828 @@
+{
+  "schemaVersion": "jw-library-test-1",
+  "documentId": "christmas-story-old-test-01",
+  "metadata": {
+    "title": "The Christmas Story Began in the Old Testament",
+    "author": "Jonathan Haslett",
+    "category": "Bible Studies",
+    "sourceFile": "01 1.docx",
+    "status": "conversion-test",
+    "note": "Tables use structured rows/cells; existing Reader requires table rendering support. Source Word document remains authoritative."
+  },
+  "blocks": [
+    {
+      "id": "block-0001",
+      "type": "heading",
+      "text": "The Christmas Story Began in the Old Testament",
+      "formatting": []
+    },
+    {
+      "id": "block-0002",
+      "type": "paragraph",
+      "text": "Do you know you that the story of Christmas began in the Old Testament? Do you know that the statement “the steadfast love of the Lord endures forever” is most clearly revealed in the sacrifice of Christ, whose incarnation took place at   the first Christmas? Many of the stories that began in the Old Testament begin their final chapter with the story of Christmas. The beginning of each of those stories took place many years before Christ was born.",
+      "formatting": []
+    },
+    {
+      "id": "block-0003",
+      "type": "subheading",
+      "text": "Christmas is the story of a new creation.",
+      "formatting": []
+    },
+    {
+      "id": "block-0004",
+      "type": "table",
+      "columns": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "These are the generations ",
+                  "formatting": [
+                    {
+                      "start": 10,
+                      "end": 26,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "   of the heavens and the earth when they were created, ",
+                  "formatting": [
+                    {
+                      "start": 0,
+                      "end": 3,
+                      "bold": true
+                    },
+                    {
+                      "start": 3,
+                      "end": 5,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "       in the day that the Lord God made the   ",
+                  "formatting": []
+                },
+                {
+                  "text": "   earth and the heavens. (Genesis 2:4, ESV)",
+                  "formatting": []
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "The book of the genealogy of Jesus Christ, the son of David, the son of Abraham. (Matthew 1:1, ESV) ",
+                  "formatting": [
+                    {
+                      "start": 4,
+                      "end": 25,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "αὕτη ἡ βίβλος γενέσεως οὐρανοῦ καὶ γῆς ὅτε ἐγένετο ᾗ ἡμέρᾳ ἐποίησεν ὁ θεὸς τὸν οὐρανὸν καὶ τὴν γῆν (Genesis 2:4 BGT)",
+                  "formatting": [
+                    {
+                      "start": 7,
+                      "end": 8,
+                      "bold": true
+                    },
+                    {
+                      "start": 8,
+                      "end": 9,
+                      "bold": true
+                    },
+                    {
+                      "start": 9,
+                      "end": 13,
+                      "bold": true
+                    },
+                    {
+                      "start": 13,
+                      "end": 14,
+                      "bold": true
+                    },
+                    {
+                      "start": 14,
+                      "end": 17,
+                      "bold": true
+                    },
+                    {
+                      "start": 17,
+                      "end": 18,
+                      "bold": true
+                    },
+                    {
+                      "start": 18,
+                      "end": 22,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ υἱοῦ Δαυὶδ υἱοῦ Ἀβραάμ. (Matthew 1:1 BGT) ",
+                  "formatting": [
+                    {
+                      "start": 0,
+                      "end": 1,
+                      "bold": true
+                    },
+                    {
+                      "start": 1,
+                      "end": 2,
+                      "bold": true
+                    },
+                    {
+                      "start": 2,
+                      "end": 6,
+                      "bold": true
+                    },
+                    {
+                      "start": 6,
+                      "end": 7,
+                      "bold": true
+                    },
+                    {
+                      "start": 7,
+                      "end": 10,
+                      "bold": true
+                    },
+                    {
+                      "start": 10,
+                      "end": 11,
+                      "bold": true
+                    },
+                    {
+                      "start": 11,
+                      "end": 15,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-0005",
+      "type": "paragraph",
+      "text": "Some things are easier to see in Greek than in the English translation, even if you don’t know Greek. If you look at the Greek version of these verses, you can see there is a parallel between Genesis 2:4 and Matthew 1:1. The words are identical. This is especially important because the Greek Old Testament, or Septuagint, was often used by the people who wrote the New Testament when they quoted from the Old Testament. Matthew wanted us to notice this parallel. Hebrew was the original language of the Old Testament, but in the time that the New Testament was written many copies of the Greek Septuagint were widely used. The New Testament writers may have assumed their readers would be more familiar with the Greek translation than they were with the Hebrew original. ",
+      "formatting": []
+    },
+    {
+      "id": "block-0006",
+      "type": "subheading",
+      "text": "Questions:",
+      "formatting": [
+        {
+          "start": 0,
+          "end": 9,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "block-0007",
+      "type": "paragraph",
+      "text": "How does knowing a new creation is coming change the way you look at things?",
+      "formatting": []
+    },
+    {
+      "id": "block-0008",
+      "type": "paragraph",
+      "text": "What does God’s determination to save His people show about His love for them?",
+      "formatting": []
+    },
+    {
+      "id": "block-0009",
+      "type": "paragraph",
+      "text": "How can we put this into practice? – “Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.” 2 Corinthians 5:17 (ESV)",
+      "formatting": [
+        {
+          "start": 81,
+          "end": 93,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "block-0010",
+      "type": "subheading",
+      "text": "Christmas completes the story of role of Adam’s people",
+      "formatting": []
+    },
+    {
+      "id": "block-0011",
+      "type": "table",
+      "columns": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "This is the book of the generations of Adam. When God created man, he made him in the likeness of God. Genesis 5:1 (ESV) ",
+                  "formatting": [
+                    {
+                      "start": 12,
+                      "end": 38,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "The book of the genealogy of Jesus Christ, the son of David, the son of Abraham. (Matthew 1:1, ESV)",
+                  "formatting": [
+                    {
+                      "start": 4,
+                      "end": 25,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "αὕτη ἡ βίβλος γενέσεως ἀνθρώπων ᾗ ἡμέρᾳ ἐποίησεν ὁ θεὸς τὸν Αδαμ κατ᾽ εἰκόνα θεοῦ ἐποίησεν αὐτόν (Genesis 5:1 BGT)",
+                  "formatting": [
+                    {
+                      "start": 6,
+                      "end": 7,
+                      "bold": true
+                    },
+                    {
+                      "start": 7,
+                      "end": 8,
+                      "bold": true
+                    },
+                    {
+                      "start": 8,
+                      "end": 9,
+                      "bold": true
+                    },
+                    {
+                      "start": 9,
+                      "end": 13,
+                      "bold": true
+                    },
+                    {
+                      "start": 13,
+                      "end": 14,
+                      "bold": true
+                    },
+                    {
+                      "start": 14,
+                      "end": 17,
+                      "bold": true
+                    },
+                    {
+                      "start": 17,
+                      "end": 18,
+                      "bold": true
+                    },
+                    {
+                      "start": 18,
+                      "end": 22,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ υἱοῦ Δαυὶδ υἱοῦ Ἀβραάμ. (Matthew 1:1 BGT)",
+                  "formatting": [
+                    {
+                      "start": 0,
+                      "end": 1,
+                      "bold": true
+                    },
+                    {
+                      "start": 1,
+                      "end": 2,
+                      "bold": true
+                    },
+                    {
+                      "start": 2,
+                      "end": 6,
+                      "bold": true
+                    },
+                    {
+                      "start": 6,
+                      "end": 7,
+                      "bold": true
+                    },
+                    {
+                      "start": 7,
+                      "end": 10,
+                      "bold": true
+                    },
+                    {
+                      "start": 10,
+                      "end": 11,
+                      "bold": true
+                    },
+                    {
+                      "start": 11,
+                      "end": 15,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-0012",
+      "type": "paragraph",
+      "text": "\tThe same phrase is used again in Genesis 5:1. Matthew wanted us to notice the parallel again. ",
+      "formatting": []
+    },
+    {
+      "id": "block-0013",
+      "type": "subheading",
+      "text": "Questions:",
+      "formatting": [
+        {
+          "start": 0,
+          "end": 9,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "block-0014",
+      "type": "paragraph",
+      "text": "Who is the new Adam? ",
+      "formatting": []
+    },
+    {
+      "id": "block-0015",
+      "type": "paragraph",
+      "text": "(45 Thus it is written, “The first man Adam became a living being”; the last Adam became a life-giving spirit. 1 Corinthians 15:45 (ESV) ; 14 Yet death reigned from Adam to Moses, even over those whose sinning was not like the transgression of Adam, who was a type of the one who was to come. 15 But the free gift is not like the trespass. For if many died through one man’s trespass, much more have the grace of God and the free gift by the grace of that one man Jesus Christ abounded for many. Romans 5:14–15 (ESV) ). ",
+      "formatting": []
+    },
+    {
+      "id": "block-0016",
+      "type": "paragraph",
+      "text": "How is God’s love revealed more completely in the second Adam?",
+      "formatting": []
+    },
+    {
+      "id": "block-0017",
+      "type": "subheading",
+      "text": "The Christmas story begins completing promises",
+      "formatting": []
+    },
+    {
+      "id": "block-0018",
+      "type": "paragraph",
+      "text": "\tThrough the prophets God gave notice to His people that a child would be born who would rule the nations through Judah. ",
+      "formatting": []
+    },
+    {
+      "id": "block-0019",
+      "type": "table",
+      "columns": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "But you, O Bethlehem Ephrathah, who are too little to be among the clans of Judah, from you shall come forth for me one who is to be ruler in Israel, whose coming forth is from of old, from ancient days. 3 Therefore he shall give them up until the time when she who is in labor has given birth; then the rest of his brothers shall return to the people of Israel. 4 And he shall stand and shepherd his flock in the strength of the LORD, in the majesty of the name of the LORD his God. And they shall dwell secure, for now he shall be great to the ends of the earth. (Micah 5:2-4 ESV)",
+                  "formatting": [
+                    {
+                      "start": 11,
+                      "end": 20,
+                      "bold": true
+                    },
+                    {
+                      "start": 238,
+                      "end": 293,
+                      "bold": true
+                    },
+                    {
+                      "start": 388,
+                      "end": 396,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "In times past, when Saul was king over us, it was you who led out and brought in Israel. And the LORD said to you, ‘You shall be shepherd of my people Israel, and you shall be prince over Israel.’” (2 Samuel 5:2 ESV)",
+                  "formatting": [
+                    {
+                      "start": 116,
+                      "end": 157,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "  Matthew 2 Now after Jesus was born in Bethlehem of Judea in the days of Herod the king, behold, wise men from the east came to Jerusalem, 2 saying, “Where is he who has been born king of the Jews? For we saw his star when it rose and have come to worship him.” 3 When Herod the king heard this, he was troubled, and all Jerusalem with him; 4 and assembling all the chief priests and scribes of the people, he inquired of them where the Christ was to be born. 5 They told him, “In Bethlehem of Judea, for so it is written by the prophet: ",
+                  "formatting": [
+                    {
+                      "start": 2,
+                      "end": 12,
+                      "bold": true
+                    },
+                    {
+                      "start": 140,
+                      "end": 142,
+                      "bold": true
+                    },
+                    {
+                      "start": 263,
+                      "end": 265,
+                      "bold": true
+                    },
+                    {
+                      "start": 342,
+                      "end": 344,
+                      "bold": true
+                    },
+                    {
+                      "start": 461,
+                      "end": 463,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "\t6 “ ‘And you, O Bethlehem, in the land of Judah, ",
+                  "formatting": [
+                    {
+                      "start": 1,
+                      "end": 3,
+                      "bold": true
+                    },
+                    {
+                      "start": 17,
+                      "end": 26,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "are by no means least among the rulers of Judah; ",
+                  "formatting": []
+                },
+                {
+                  "text": "\t  for from you shall come a ruler ",
+                  "formatting": [
+                    {
+                      "start": 7,
+                      "end": 34,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "who will shepherd my people Israel.’ ” (Matthew 2:1-6, ESV)",
+                  "formatting": [
+                    {
+                      "start": 0,
+                      "end": 21,
+                      "bold": true
+                    },
+                    {
+                      "start": 21,
+                      "end": 27,
+                      "bold": true
+                    },
+                    {
+                      "start": 27,
+                      "end": 34,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-0020",
+      "type": "subheading",
+      "text": "Questions:",
+      "formatting": [
+        {
+          "start": 0,
+          "end": 10,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "block-0021",
+      "type": "paragraph",
+      "text": "When Herod approached the chief priests and scribes, they knew about this prophecy. How did they interpret it?",
+      "formatting": []
+    },
+    {
+      "id": "block-0022",
+      "type": "paragraph",
+      "text": "What part of this prophecy has been completely fulfilled?",
+      "formatting": []
+    },
+    {
+      "id": "block-0023",
+      "type": "paragraph",
+      "text": "What part of the prophecy hasn’t been completely fulfilled?",
+      "formatting": []
+    },
+    {
+      "id": "block-0024",
+      "type": "paragraph",
+      "text": "What does this tell us about God’s love for His people?",
+      "formatting": []
+    },
+    {
+      "id": "block-0025",
+      "type": "subheading",
+      "text": "The Christmas story completes the story of the return of the final remnant",
+      "formatting": []
+    },
+    {
+      "id": "block-0026",
+      "type": "table",
+      "columns": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "3 Therefore he shall give them up until the time when she who is in labor has given birth; then the rest of his brothers shall return to the people of Israel. (Mic. 5:3 ESV).",
+                  "formatting": [
+                    {
+                      "start": 96,
+                      "end": 157,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "They shall not defile themselves anymore with their idols and their detestable things, or with any of their transgressions. But I will save them from all the backslidings in which they have sinned, and will cleanse them; and they shall be my people, and I will be their God. (Ezek. 37:23 ESV)",
+                  "formatting": [
+                    {
+                      "start": 0,
+                      "end": 40,
+                      "bold": true
+                    },
+                    {
+                      "start": 128,
+                      "end": 171,
+                      "bold": true
+                    },
+                    {
+                      "start": 202,
+                      "end": 219,
+                      "bold": true
+                    },
+                    {
+                      "start": 225,
+                      "end": 273,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "Then the nations will know that I am the LORD who sanctifies Israel, when my sanctuary is in their midst forevermore.\" (Ezek. 37:28 ESV)  ",
+                  "formatting": [
+                    {
+                      "start": 68,
+                      "end": 116,
+                      "bold": true
+                    }
+                  ]
+                },
+                {
+                  "text": "In that day the root of Jesse, who shall stand as a signal for the peoples-- of him shall the nations inquire, and his resting place shall be glorious. (Isa. 11:10 ESV)",
+                  "formatting": []
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "17 Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come. 18 All this is from God, who through Christ reconciled us to himself and gave us the ministry of reconciliation; 19 that is, in Christ God was reconciling the world to himself, not counting their trespasses against them, and entrusting to us the message of reconciliation. 20 Therefore, we are ambassadors for Christ, God making his appeal through us. We implore you on behalf of Christ, be reconciled to God. 21 For our sake he made him to be sin who knew no sin, so that in him we might become the righteousness of God. 2 Corinthians 5:17–21 (ESV)",
+                  "formatting": [
+                    {
+                      "start": 27,
+                      "end": 36,
+                      "bold": true
+                    },
+                    {
+                      "start": 44,
+                      "end": 58,
+                      "bold": true
+                    },
+                    {
+                      "start": 64,
+                      "end": 83,
+                      "bold": true
+                    },
+                    {
+                      "start": 93,
+                      "end": 109,
+                      "bold": true
+                    },
+                    {
+                      "start": 155,
+                      "end": 179,
+                      "bold": true
+                    },
+                    {
+                      "start": 196,
+                      "end": 222,
+                      "bold": true
+                    },
+                    {
+                      "start": 236,
+                      "end": 286,
+                      "bold": true
+                    },
+                    {
+                      "start": 288,
+                      "end": 330,
+                      "bold": true
+                    },
+                    {
+                      "start": 499,
+                      "end": 519,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-0027",
+      "type": "subheading",
+      "text": "Questions:",
+      "formatting": [
+        {
+          "start": 0,
+          "end": 10,
+          "bold": true
+        }
+      ]
+    },
+    {
+      "id": "block-0028",
+      "type": "paragraph",
+      "text": "In what sense were the Jewish people living in the Promised Land still living in exile from God?",
+      "formatting": []
+    },
+    {
+      "id": "block-0029",
+      "type": "paragraph",
+      "text": "In what sense did Jesus’ ministry restore a people in exile to God so that they could have a renewed, purified, intimate relationship with God?",
+      "formatting": []
+    },
+    {
+      "id": "block-0030",
+      "type": "paragraph",
+      "text": "If you feel exiled from the love of God, are you ready now to receive His love and His salvation through Christ?",
+      "formatting": []
+    },
+    {
+      "id": "block-0031",
+      "type": "subheading",
+      "text": "Christmas: The Same Old Story with a New Beginning and a New Ending",
+      "formatting": []
+    },
+    {
+      "id": "block-0032",
+      "type": "table",
+      "columns": 2,
+      "rows": [
+        {
+          "cells": [
+            {
+              "paragraphs": [
+                {
+                  "text": "17 “For behold, I create new heavens and a new earth, and the former things shall not be remembered or come into mind. 18 But be glad and rejoice forever in that which I create; for behold, I create Jerusalem to be a joy, and her people to be a gladness. 19 I will rejoice in Jerusalem and be glad in my people; no more shall be heard in it the sound of weeping and the cry of distress. Isaiah 65:17–19 (ESV) ",
+                  "formatting": [
+                    {
+                      "start": 16,
+                      "end": 52,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "paragraphs": [
+                {
+                  "text": "17 Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come. 2 Corinthians 5:17 (ESV) ",
+                  "formatting": [
+                    {
+                      "start": 46,
+                      "end": 58,
+                      "bold": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "block-0033",
+      "type": "paragraph",
+      "text": "Isaiah prophesied that there would be a new heaven and a new earth. He wrote about this at a time when the nation of Judah was apparently coming to an end. After the people returned from bondage in Babylon, an exile that began in Isaiah’s time, they returned to the land. Jesus birth signals the beginning of this new creation, according to Matthew and many other passages in the New Testament. ",
+      "formatting": []
+    },
+    {
+      "id": "block-0034",
+      "type": "subheading",
+      "text": "Questions",
+      "formatting": [
+        {
+          "start": 0,
+          "end": 9,
+          "bold": true,
+          "underline": true
+        }
+      ]
+    },
+    {
+      "id": "block-0035",
+      "type": "paragraph",
+      "text": "How does the promise of a new heaven and earth give hope to people who are otherwise without hope?",
+      "formatting": []
+    },
+    {
+      "id": "block-0036",
+      "type": "paragraph",
+      "text": "Is this new creation something in the future or in the present? If Jesus is the beginning of the new creation, what does that mean for when the new creation has begun?",
+      "formatting": []
+    },
+    {
+      "id": "block-0037",
+      "type": "paragraph",
+      "text": "It’s the same old story but with a different ending. ",
+      "formatting": []
+    }
+  ],
+  "conversionAudit": {
+    "sourceParagraphs": 47,
+    "sourceTables": 5,
+    "sourceInlineImages": 0,
+    "convertedBlocks": 37,
+    "convertedTables": 5,
+    "greekCodepoints": 250,
+    "suspiciousUnicode": [],
+    "warnings": []
+  }
+}
