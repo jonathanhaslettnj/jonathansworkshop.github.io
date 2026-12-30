@@ -257,6 +257,19 @@ body {
         font-size: 14px;
     }
 }
+
+#mobileLibraryTabs { display:none; }
+@media (max-width:700px) {
+ body {margin:0 auto;padding:12px;}
+ #mobileLibraryTabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:12px 0;}
+ #mobileLibraryTabs button[data-view="kwic"] {display:none;}
+ #mobileLibraryTabs button {min-width:0;padding:10px 2px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;}
+ #mobileLibraryTabs button[aria-pressed="true"] {background:white;border-bottom:3px solid #2563eb;font-weight:bold;}
+ #libraryLayout {display:block;}
+ body[data-mobile-view="reader"] #concordancePanel {display:none;}
+ body[data-mobile-view="sidebar"] #documentPanel {display:none;}
+ #concordancePanel .library-tabs {display:none;}
+}
 </style>
 </head>
 <body>
@@ -274,6 +287,12 @@ body {
 
 <h1 id="title">Loading...</h1>
 <div id="author"></div>
+<nav id="mobileLibraryTabs" aria-label="Mobile library views">
+<button type="button" data-view="reader" aria-pressed="true">Reader</button>
+<button type="button" data-view="concordance" aria-pressed="false">Search</button>
+<button type="button" data-view="scripture" aria-pressed="false">Scripture</button>
+<button type="button" data-view="kwic" aria-pressed="false">KWIC</button>
+</nav>
 <div id="libraryLayout">
 
     <section id="documentPanel">
@@ -453,6 +472,8 @@ function searchExactPhrase() {
         (ranges.length === 1 ? ' occurrence' : ' occurrences');
 
     results.appendChild(count);
+    // Keep KWIC synchronized with the most recent search query.
+    displayKWIC(query);
 
     if (ranges.length === 0) return;
 
@@ -481,6 +502,14 @@ function searchExactPhrase() {
 
     results.appendChild(navigation);
 
+    const phrasePreview = document.createElement('div');
+    phrasePreview.style.margin = '12px 0';
+    phrasePreview.style.padding = '10px';
+    phrasePreview.style.border = '1px solid #ccc';
+    phrasePreview.style.background = '#f8fafc';
+    phrasePreview.hidden = !window.matchMedia('(max-width: 700px)').matches;
+    results.appendChild(phrasePreview);
+
     let currentIndex = 0;
 
     function showPhraseOccurrence(index) {
@@ -488,6 +517,7 @@ function searchExactPhrase() {
             (index + ranges.length) % ranges.length;
 
         const activeRange = ranges[currentIndex];
+        selectedConcordanceRange = activeRange;
 
         CSS.highlights.delete('concordance-active');
         CSS.highlights.delete('kwic-active');
@@ -503,17 +533,42 @@ function searchExactPhrase() {
         positionDisplay.textContent =
             (currentIndex + 1) + ' of ' + ranges.length;
 
-        const panel = document.getElementById('documentPanel');
-        const phraseRect = activeRange.getBoundingClientRect();
-        const panelRect = panel.getBoundingClientRect();
-
-        panel.scrollTo({
-            top: panel.scrollTop +
-                phraseRect.top -
-                panelRect.top -
-                panel.clientHeight / 2,
-            behavior: 'smooth'
-        });
+        if (!phrasePreview.hidden) {
+            const block = activeRange.startContainer.parentElement.closest('td') ||
+                activeRange.startContainer.parentElement.closest('.block');
+            if (block) {
+                const beforeRange = document.createRange();
+                beforeRange.selectNodeContents(block);
+                beforeRange.setEnd(activeRange.startContainer, activeRange.startOffset);
+                const offset = beforeRange.toString().length;
+                const fullText = block.textContent;
+                const selectedText = activeRange.toString();
+                const start = Math.max(0, offset - 85);
+                const end = Math.min(fullText.length, offset + selectedText.length + 85);
+                const before = (start > 0 ? '…' : '') + fullText.slice(start, offset);
+                const after = fullText.slice(offset + selectedText.length, end) +
+                    (end < fullText.length ? '…' : '');
+                phrasePreview.replaceChildren();
+                const heading = document.createElement('strong');
+                heading.textContent = 'Context';
+                const paragraph = document.createElement('p');
+                paragraph.style.margin = '8px 0 0';
+                const mark = document.createElement('mark');
+                mark.textContent = selectedText;
+                mark.style.backgroundColor = 'orange';
+                paragraph.append(document.createTextNode(before), mark,
+                    document.createTextNode(after));
+                phrasePreview.append(heading, paragraph);
+            }
+        } else {
+            const panel = document.getElementById('documentPanel');
+            const phraseRect = activeRange.getBoundingClientRect();
+            const panelRect = panel.getBoundingClientRect();
+            panel.scrollTo({
+                top: panel.scrollTop + phraseRect.top - panelRect.top - panel.clientHeight / 2,
+                behavior: 'smooth'
+            });
+        }
     }
 
     previousButton.addEventListener('click', () => {
@@ -584,6 +639,8 @@ function searchExactWord() {
         (ranges.length === 1 ? ' occurrence' : ' occurrences');
 
     results.appendChild(count);
+    // Keep KWIC synchronized with the most recent search query.
+    displayKWIC(query);
 
     if (ranges.length === 0) return;
 
@@ -612,6 +669,15 @@ function searchExactWord() {
 
     results.appendChild(navigation);
 
+    // Mobile Word Search context preview.
+    const wordPreview = document.createElement('div');
+    wordPreview.style.margin = '12px 0';
+    wordPreview.style.padding = '10px';
+    wordPreview.style.border = '1px solid #ccc';
+    wordPreview.style.background = '#f8fafc';
+    wordPreview.hidden = !window.matchMedia('(max-width: 700px)').matches;
+    results.appendChild(wordPreview);
+
     let currentIndex = 0;
 
     function showSearchOccurrence(index) {
@@ -619,7 +685,7 @@ function searchExactWord() {
             (index + ranges.length) % ranges.length;
 
         const activeRange = ranges[currentIndex];
-
+        selectedConcordanceRange = activeRange;
         // Remove competing active highlights.
         CSS.highlights.delete('concordance-active');
         CSS.highlights.delete('kwic-active');
@@ -635,17 +701,42 @@ function searchExactWord() {
         positionDisplay.textContent =
             (currentIndex + 1) + ' of ' + ranges.length;
 
-        const panel = document.getElementById('documentPanel');
-        const wordRect = activeRange.getBoundingClientRect();
-        const panelRect = panel.getBoundingClientRect();
-
-        panel.scrollTo({
-            top: panel.scrollTop +
-                wordRect.top -
-                panelRect.top -
-                panel.clientHeight / 2,
-            behavior: 'smooth'
-        });
+        if (!wordPreview.hidden) {
+            const block = activeRange.startContainer.parentElement.closest('td') ||
+                activeRange.startContainer.parentElement.closest('.block');
+            if (block) {
+                const beforeRange = document.createRange();
+                beforeRange.selectNodeContents(block);
+                beforeRange.setEnd(activeRange.startContainer, activeRange.startOffset);
+                const offset = beforeRange.toString().length;
+                const fullText = block.textContent;
+                const selectedText = activeRange.toString();
+                const start = Math.max(0, offset - 85);
+                const end = Math.min(fullText.length, offset + selectedText.length + 85);
+                const before = (start > 0 ? '…' : '') + fullText.slice(start, offset);
+                const after = fullText.slice(offset + selectedText.length, end) +
+                    (end < fullText.length ? '…' : '');
+                wordPreview.replaceChildren();
+                const heading = document.createElement('strong');
+                heading.textContent = 'Context';
+                const paragraph = document.createElement('p');
+                paragraph.style.margin = '8px 0 0';
+                const mark = document.createElement('mark');
+                mark.textContent = selectedText;
+                mark.style.backgroundColor = 'orange';
+                paragraph.append(document.createTextNode(before), mark,
+                    document.createTextNode(after));
+                wordPreview.append(heading, paragraph);
+            }
+        } else {
+            const panel = document.getElementById('documentPanel');
+            const wordRect = activeRange.getBoundingClientRect();
+            const panelRect = panel.getBoundingClientRect();
+            panel.scrollTo({
+                top: panel.scrollTop + wordRect.top - panelRect.top - panel.clientHeight / 2,
+                behavior: 'smooth'
+            });
+        }
     }
 
     previousButton.addEventListener('click', () => {
@@ -721,6 +812,8 @@ document.getElementById('searchControls').hidden =
         tab.classList.toggle('active', selected);
         tab.setAttribute('aria-pressed', String(selected));
     }
+    // Restore the correct Concordance / Word / Phrase visibility.
+    if (which === 'concordance') updateSearchMode();
 }
 document.getElementById('concordanceTab').addEventListener('click', () => activateLibraryTab('concordance'));
 document.getElementById('scriptureTab').addEventListener('click', () => activateLibraryTab('scripture'));
@@ -728,6 +821,36 @@ document.getElementById('kwicTab').addEventListener('click', () => activateLibra
 
 // Display the chosen concordance word with nearby text in its original block.
 // Clicking a KWIC row navigates to the exact occurrence without rewriting HTML.
+let selectedConcordanceRange = null;
+
+function showMobileLibraryView(view) {
+ document.body.dataset.mobileView = view === 'reader' ? 'reader' : 'sidebar';
+ if (view !== 'reader') activateLibraryTab(view);
+ document.querySelectorAll('#mobileLibraryTabs button').forEach(button => {
+  button.setAttribute('aria-pressed',String(button.dataset.view === view));
+ });
+}
+document.querySelectorAll('#mobileLibraryTabs button').forEach(button => {
+ button.addEventListener('click', () => {
+  showMobileLibraryView(button.dataset.view);
+  if (button.dataset.view === 'reader' && selectedConcordanceRange &&
+      window.matchMedia('(max-width: 700px)').matches) {
+   const selectedRange = selectedConcordanceRange;
+   requestAnimationFrame(() => requestAnimationFrame(() => {
+    const panel = document.getElementById('documentPanel');
+    const wordRect = selectedRange.getBoundingClientRect();
+    const panelRect = panel.getBoundingClientRect();
+    panel.scrollTo({
+     top: panel.scrollTop + wordRect.top - panelRect.top - panel.clientHeight / 2,
+     behavior: 'instant'
+    });
+    document.getElementById('mobileLibraryTabs')
+     .scrollIntoView({block: 'start', behavior: 'instant'});
+   }));
+  }
+ });
+});
+showMobileLibraryView('reader');
 function displayKWIC(word) {
     const target = document.getElementById('kwic');
     target.replaceChildren();
@@ -858,16 +981,32 @@ function buildScriptureIndex(blocks) {
     const referenceCounts = new Map();
     // Match the same Scripture reference patterns already highlighted in the document.
     const pattern = /\b([1-3]?\s?[A-Za-z]+)\s+(\d+):(\d+)(?:[-–](\d+))?\b/g;
-    for (const block of blocks) {
-        for (const match of (block.text || '').matchAll(pattern)) {
-seen.add(match[0]);
+for (const block of blocks) {
+    let texts = [];
 
+    if (block.type === 'table') {
+        texts = (block.rows || [])
+            .flatMap(row => row.cells || [])
+            .flatMap(cell => cell.paragraphs || [])
+            .map(paragraph => paragraph.text || '');
+    } else {
+        texts = [block.text || ''];
+    }
+
+    for (const text of texts) {
+        for (const match of text.matchAll(pattern)) {
+const normalizedRef = match[0]
+    .replace(/\s+/g, ' ')
+    .trim();
+
+seen.add(normalizedRef);
 referenceCounts.set(
-    match[0],
-    (referenceCounts.get(match[0]) || 0) + 1
+    normalizedRef,
+    (referenceCounts.get(normalizedRef) || 0) + 1
 );
         }
     }
+}
     const heading = document.createElement('h2');
     heading.textContent = 'Scripture Index';
     target.appendChild(heading);
@@ -1060,6 +1199,9 @@ function showScriptureOccurrence(index) {
     const range = document.createRange();
     range.selectNodeContents(selectedReference);
     CSS.highlights.set('scripture-active', new Highlight(range));
+    // Reuse the mobile Reader tab's selected-range navigation.
+    selectedConcordanceRange = range;
+    if (window.matchMedia('(max-width: 700px)').matches) return;
 
     const targetRect = range.getBoundingClientRect();
     const panelRect = panel.getBoundingClientRect();
@@ -1216,8 +1358,9 @@ const doc = await response.json();
                 ? 'By ' + doc.metadata.author
                 : '';
         const content = document.getElementById('content');
-// Remove the previously displayed document.
-content.replaceChildren();
+  // Remove the previously displayed document.
+  selectedConcordanceRange = null;
+  content.replaceChildren();
 // Reset search results when switching documents.
 document.getElementById('searchResults').replaceChildren();
 
@@ -1249,9 +1392,111 @@ case 'table': {
             (cellData.paragraphs || []).forEach(paragraphData => {
                 const p = document.createElement('p');
 
-                applyInlineFormatting(p, paragraphData);
+applyInlineFormatting(p, paragraphData);
 
-                td.appendChild(p);
+// Identify Scripture references without destroying formatting.
+const scripturePattern =
+    /\b(?:[1-3]\s*)?[A-Za-z]+\s+\d+:\d+(?:[-–]\d+)?\b/g;
+
+const walker = document.createTreeWalker(
+    p,
+    NodeFilter.SHOW_TEXT
+);
+
+const textNodes = [];
+let textNode;
+
+while ((textNode = walker.nextNode())) {
+    textNodes.push(textNode);
+}
+
+textNodes.forEach(node => {
+    const original = node.textContent;
+    const fragment = document.createDocumentFragment();
+    let lastIndex = 0;
+    let match;
+
+    scripturePattern.lastIndex = 0;
+
+    while ((match = scripturePattern.exec(original)) !== null) {
+        fragment.appendChild(
+            document.createTextNode(
+                original.slice(lastIndex, match.index)
+            )
+        );
+
+        const span = document.createElement('span');
+        span.className = 'scripture-ref';
+        span.textContent = match[0];
+
+        fragment.appendChild(span);
+        lastIndex = match.index + match[0].length;
+    }
+
+    if (lastIndex > 0) {
+        fragment.appendChild(
+            document.createTextNode(original.slice(lastIndex))
+        );
+        node.replaceWith(fragment);
+    }
+});
+p.querySelectorAll('.scripture-ref').forEach(ref => {
+    ref.addEventListener('click', () => {
+        const reference = ref.textContent.trim();
+        const match = reference.match(
+            /^(.+?)\s+(\d+):(\d+)(?:\s*[-–]\s*(\d+))?$/
+        );
+
+        if (!match) return;
+
+        const book = match[1];
+        const chapter = match[2];
+        const startVerse = Number(match[3]);
+        const endVerse = match[4]
+            ? Number(match[4])
+            : startVerse;
+
+        let verseText = '';
+
+        if (endVerse < startVerse || endVerse - startVerse > 99) {
+            verseText = 'Invalid verse range';
+        } else {
+            for (let verse = startVerse; verse <= endVerse; verse++) {
+                const text =
+                    window.bibleData?.[book]?.[chapter]?.[verse];
+
+                if (text) {
+                    verseText +=
+                        (endVerse > startVerse ? verse + '. ' : '') +
+                        text + '\n\n';
+                } else {
+                    verseText +=
+                        'Verse ' + verse + ' not found\n\n';
+                }
+            }
+        }
+
+        const container = document.getElementById('verseContent');
+        container.replaceChildren();
+
+        const heading = document.createElement('strong');
+        heading.textContent = reference;
+
+        const passage = document.createElement('div');
+        passage.style.whiteSpace = 'pre-line';
+        passage.textContent = verseText;
+
+        container.append(
+            heading,
+            document.createElement('br'),
+            document.createElement('br'),
+            passage
+        );
+
+        document.getElementById('versePopup').style.display = 'block';
+    });
+});
+td.appendChild(p);
             });
 
             tr.appendChild(td);
@@ -1612,6 +1857,44 @@ counter.appendChild(navigation);
 
 let currentIndex = 0;
 
+// Mobile-only context preview; does not modify document markup.
+const contextPreview = document.createElement('div');
+contextPreview.style.margin = '12px 0';
+contextPreview.style.padding = '10px';
+contextPreview.style.border = '1px solid #ccc';
+contextPreview.style.background = '#f8fafc';
+contextPreview.hidden = !window.matchMedia('(max-width: 700px)').matches;
+counter.appendChild(contextPreview);
+
+function updateContextPreview(range) {
+    if (contextPreview.hidden) return;
+    const block = range.startContainer.parentElement.closest('td') ||
+          range.startContainer.parentElement.closest('.block');
+    if (!block) return;
+    const beforeRange = document.createRange();
+    beforeRange.selectNodeContents(block);
+    beforeRange.setEnd(range.startContainer, range.startOffset);
+    const offset = beforeRange.toString().length;
+    const fullText = block.textContent;
+    const selectedText = range.toString();
+    const start = Math.max(0, offset - 85);
+    const end = Math.min(fullText.length, offset + selectedText.length + 85);
+    const before = (start > 0 ? '…' : '') + fullText.slice(start, offset);
+    const after = fullText.slice(offset + selectedText.length, end) +
+        (end < fullText.length ? '…' : '');
+    contextPreview.replaceChildren();
+    const heading = document.createElement('strong');
+    heading.textContent = 'Context';
+    const paragraph = document.createElement('p');
+    paragraph.style.margin = '8px 0 0';
+    const highlighted = document.createElement('mark');
+    highlighted.textContent = selectedText;
+    highlighted.style.backgroundColor = 'orange';
+    paragraph.append(document.createTextNode(before), highlighted,
+        document.createTextNode(after));
+    contextPreview.append(heading, paragraph);
+}
+
 function showOccurrence(index) {
 
     if (ranges.length === 0) {
@@ -1625,6 +1908,7 @@ function showOccurrence(index) {
         (index + ranges.length) % ranges.length;
 
     const activeRange = ranges[currentIndex];
+    selectedConcordanceRange = activeRange;
 // Remove any competing KWIC highlight.
 CSS.highlights.delete('kwic-active');
 
@@ -1639,23 +1923,18 @@ CSS.highlights.delete('kwic-active');
 
     positionDisplay.textContent =
         (currentIndex + 1) + ' of ' + ranges.length;
+    updateContextPreview(activeRange);
 
-    // Scroll the document panel to the selected word
-    const panel = document.getElementById('documentPanel');
-
-    const wordRect = activeRange.getBoundingClientRect();
-    const panelRect = panel.getBoundingClientRect();
-
-    const scrollPosition =
-        panel.scrollTop +
-        wordRect.top -
-        panelRect.top -
-        (panel.clientHeight / 2);
-
-    panel.scrollTo({
-        top: scrollPosition,
-        behavior: 'smooth'
-    });
+    // Desktop keeps automatic scrolling; mobile stays in Search.
+    if (!window.matchMedia('(max-width: 700px)').matches) {
+        const panel = document.getElementById('documentPanel');
+        const wordRect = activeRange.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        panel.scrollTo({
+            top: panel.scrollTop + wordRect.top - panelRect.top - panel.clientHeight / 2,
+            behavior: 'smooth'
+        });
+    }
 }
 
 // Previous occurrence
