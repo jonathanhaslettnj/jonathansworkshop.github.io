@@ -1231,7 +1231,17 @@ function showScriptureOccurrence(index) {
         block.style.backgroundColor = '';
     });
     CSS.highlights.delete('scripture-active');
+    // Mobile Safari fallback: highlight the reference span directly.
+    // Clear the previous Scripture selection without altering text or links.
+    document.querySelectorAll('#content .scripture-ref[data-scripture-selected]').forEach(span => {
+        span.style.backgroundColor = '';
+        delete span.dataset.scriptureSelected;
+    });
     const selectedReference = matches[currentOccurrence];
+    if (window.matchMedia('(max-width: 700px)').matches) {
+        selectedReference.style.backgroundColor = '#add8e6';
+        selectedReference.dataset.scriptureSelected = 'true';
+    }
     const range = document.createRange();
     range.selectNodeContents(selectedReference);
     CSS.highlights.set('scripture-active', new Highlight(range));
