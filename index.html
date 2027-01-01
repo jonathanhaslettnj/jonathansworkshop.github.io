@@ -269,7 +269,6 @@ body {
  .verse-popup {width:calc(100% - 24px);max-width:500px;}
  #librarySelector {max-width:100%;}
  #documentSelect {max-width:100%;box-sizing:border-box;}
- #documentPanel ::selection {background:orange;color:black;}
  #mobileLibraryTabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:12px 0;}
  #mobileLibraryTabs button[data-view="kwic"] {display:none;}
  #mobileLibraryTabs button {min-width:0;padding:10px 2px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;}
@@ -845,12 +844,6 @@ document.querySelectorAll('#mobileLibraryTabs button').forEach(button => {
   if (button.dataset.view === 'reader' && selectedConcordanceRange &&
       window.matchMedia('(max-width: 700px)').matches) {
    const selectedRange = selectedConcordanceRange;
-   // Mobile-only native selection fallback; do not modify document markup.
-   const selection = window.getSelection();
-   if (selection) {
-    selection.removeAllRanges();
-    selection.addRange(selectedRange);
-   }
    requestAnimationFrame(() => requestAnimationFrame(() => {
     const panel = document.getElementById('documentPanel');
     const wordRect = selectedRange.getBoundingClientRect();
@@ -1241,6 +1234,46 @@ nextButton.addEventListener('click', event => {
     target.appendChild(list);
 }
 
+// Mobile Concordance fallback: ordinary spans, leaving desktop highlighting unchanged.
+function clearMobileConcordanceMarks() {
+ document.querySelectorAll('#content span[data-mobile-concordance]').forEach(span => {
+  span.replaceWith(document.createTextNode(span.textContent));
+ });
+ document.querySelectorAll('#content .block').forEach(block => block.normalize());
+}
+function addMobileConcordanceMarks(regex) {
+ const marks = [];
+ document.querySelectorAll('#content .block').forEach(block => {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
+  nodes.forEach(textNode => {
+   if (textNode.parentElement.closest('.generated-scripture-refs')) return;
+   const text = textNode.textContent;
+   regex.lastIndex = 0;
+   let match;
+   const fragment = document.createDocumentFragment();
+   let last = 0;
+   while ((match = regex.exec(text)) !== null) {
+    fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+    const span = document.createElement('span');
+    span.dataset.mobileConcordance = 'true';
+    span.textContent = match[0];
+    span.style.backgroundColor = 'yellow';
+    span.style.color = 'black';
+    fragment.appendChild(span);
+    marks.push(span);
+    last = match.index + match[0].length;
+   }
+   if (last) {
+    fragment.appendChild(document.createTextNode(text.slice(last)));
+    textNode.replaceWith(fragment);
+   }
+  });
+ });
+ return marks;
+}
 function buildConcordance(blocks) {
     const words = {};
 blocks.forEach(block => {
@@ -1781,6 +1814,10 @@ row.addEventListener('click', () => {
         'gi'
     );
 
+    // On iPhone, build visible marks before creating navigation ranges.
+    const mobileConcordance = window.matchMedia('(max-width: 700px)').matches;
+    clearMobileConcordanceMarks();
+    const mobileMarks = mobileConcordance ? addMobileConcordanceMarks(regex) : [];
     const ranges = [];
 
     document.querySelectorAll('.block').forEach(block => {
@@ -1924,6 +1961,11 @@ function showOccurrence(index) {
 
     const activeRange = ranges[currentIndex];
     selectedConcordanceRange = activeRange;
+    if (mobileConcordance) {
+      mobileMarks.forEach(mark => mark.style.backgroundColor = 'yellow');
+      const activeMark = activeRange.startContainer.parentElement.closest('[data-mobile-concordance]');
+      if (activeMark) activeMark.style.backgroundColor = 'orange';
+    }
 // Remove any competing KWIC highlight.
 CSS.highlights.delete('kwic-active');
 
