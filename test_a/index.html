@@ -260,7 +260,15 @@ body {
 
 #mobileLibraryTabs { display:none; }
 @media (max-width:700px) {
+ /* Keep the mobile page and its panels within the viewport. */
+ html, body {width:100%;max-width:100%;box-sizing:border-box;overflow-x:hidden;}
  body {margin:0 auto;padding:12px;}
+ #libraryLayout, #documentPanel, #concordancePanel, #content {min-width:0;max-width:100%;box-sizing:border-box;}
+ #content .block {max-width:100%;overflow-wrap:anywhere;}
+ .document-table-wrapper {max-width:100%;}
+ .verse-popup {width:calc(100% - 24px);max-width:500px;}
+ #librarySelector {max-width:100%;}
+ #documentSelect {max-width:100%;box-sizing:border-box;}
  #mobileLibraryTabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:12px 0;}
  #mobileLibraryTabs button[data-view="kwic"] {display:none;}
  #mobileLibraryTabs button {min-width:0;padding:10px 2px;font-size:12px;border:1px solid #ccc;background:#f5f5f5;}
@@ -823,6 +831,34 @@ document.getElementById('kwicTab').addEventListener('click', () => activateLibra
 // Clicking a KWIC row navigates to the exact occurrence without rewriting HTML.
 let selectedConcordanceRange = null;
 
+
+  // Mobile Reader highlight fallback: draw a translucent overlay over the
+  // selected DOM Range without changing the text nodes or invalidating ranges.
+  function showMobileReaderHighlight() {
+      const panel = document.getElementById('documentPanel');
+      panel.querySelectorAll('.reader-range-overlay').forEach(el => el.remove());
+      if (!window.matchMedia('(max-width: 700px)').matches ||
+          document.body.dataset.mobileView !== 'reader' ||
+          !selectedConcordanceRange) return;
+      const range = selectedConcordanceRange;
+      const panelRect = panel.getBoundingClientRect();
+      const scrollTop = panel.scrollTop;
+      const scrollLeft = panel.scrollLeft;
+      // Keep the overlays in the scrolling panel's coordinate system.
+      if (getComputedStyle(panel).position === 'static') panel.style.position = 'relative';
+      Array.from(range.getClientRects()).forEach(rect => {
+          if (!rect.width || !rect.height) return;
+          const mark = document.createElement('span');
+          mark.className = 'reader-range-overlay';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.style.cssText = 'position:absolute;pointer-events:none;background:rgba(255,165,0,.55);z-index:5;';
+          mark.style.left = (rect.left - panelRect.left + scrollLeft - panel.clientLeft) + 'px';
+          mark.style.top = (rect.top - panelRect.top + scrollTop - panel.clientTop) + 'px';
+          mark.style.width = rect.width + 'px';
+          mark.style.height = rect.height + 'px';
+          panel.appendChild(mark);
+      });
+  }
 function showMobileLibraryView(view) {
  document.body.dataset.mobileView = view === 'reader' ? 'reader' : 'sidebar';
  if (view !== 'reader') activateLibraryTab(view);
@@ -1226,6 +1262,46 @@ nextButton.addEventListener('click', event => {
     target.appendChild(list);
 }
 
+// Mobile Concordance fallback: ordinary spans, leaving desktop highlighting unchanged.
+function clearMobileConcordanceMarks() {
+ document.querySelectorAll('#content span[data-mobile-concordance]').forEach(span => {
+  span.replaceWith(document.createTextNode(span.textContent));
+ });
+ document.querySelectorAll('#content .block').forEach(block => block.normalize());
+}
+function addMobileConcordanceMarks(regex) {
+ const marks = [];
+ document.querySelectorAll('#content .block').forEach(block => {
+  const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
+  nodes.forEach(textNode => {
+   if (textNode.parentElement.closest('.generated-scripture-refs')) return;
+   const text = textNode.textContent;
+   regex.lastIndex = 0;
+   let match;
+   const fragment = document.createDocumentFragment();
+   let last = 0;
+   while ((match = regex.exec(text)) !== null) {
+    fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+    const span = document.createElement('span');
+    span.dataset.mobileConcordance = 'true';
+    span.textContent = match[0];
+    span.style.backgroundColor = 'yellow';
+    span.style.color = 'black';
+    fragment.appendChild(span);
+    marks.push(span);
+    last = match.index + match[0].length;
+   }
+   if (last) {
+    fragment.appendChild(document.createTextNode(text.slice(last)));
+    textNode.replaceWith(fragment);
+   }
+  });
+ });
+ return marks;
+}
 function buildConcordance(blocks) {
     const words = {};
 blocks.forEach(block => {
@@ -1766,6 +1842,10 @@ row.addEventListener('click', () => {
         'gi'
     );
 
+    // On iPhone, build visible marks before creating navigation ranges.
+    const mobileConcordance = window.matchMedia('(max-width: 700px)').matches;
+    clearMobileConcordanceMarks();
+    const mobileMarks = mobileConcordance ? addMobileConcordanceMarks(regex) : [];
     const ranges = [];
 
     document.querySelectorAll('.block').forEach(block => {
@@ -1909,6 +1989,11 @@ function showOccurrence(index) {
 
     const activeRange = ranges[currentIndex];
     selectedConcordanceRange = activeRange;
+    if (mobileConcordance) {
+      mobileMarks.forEach(mark => mark.style.backgroundColor = 'yellow');
+      const activeMark = activeRange.startContainer.parentElement.closest('[data-mobile-concordance]');
+      if (activeMark) activeMark.style.backgroundColor = 'orange';
+    }
 // Remove any competing KWIC highlight.
 CSS.highlights.delete('kwic-active');
 
