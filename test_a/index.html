@@ -1208,6 +1208,11 @@ nextButton.type = 'button';
 nextButton.style.marginLeft = '5px';
 nextButton.disabled = true;
 item.appendChild(nextButton);
+const scripturePreview = document.createElement('div');
+scripturePreview.className = 'scripture-context-preview';
+scripturePreview.style.cssText = 'margin:12px 0;padding:10px;border:1px solid #ccc;background:#f8fafc;color:#222;';
+scripturePreview.hidden = true;
+item.appendChild(scripturePreview);
 
 // Navigate by individual reference spans, not whole paragraphs.
 // This preserves existing inline markup and Scripture popup handlers.
@@ -1231,14 +1236,13 @@ function showScriptureOccurrence(index) {
         block.style.backgroundColor = '';
     });
     CSS.highlights.delete('scripture-active');
-    // Mobile Safari fallback: highlight the reference span directly.
-    // Clear the previous Scripture selection without altering text or links.
     document.querySelectorAll('#content .scripture-ref[data-scripture-selected]').forEach(span => {
         span.style.backgroundColor = '';
         delete span.dataset.scriptureSelected;
     });
     const selectedReference = matches[currentOccurrence];
-    if (window.matchMedia('(max-width: 700px)').matches) {
+    const isMobile = window.matchMedia('(max-width: 700px)').matches;
+    if (isMobile) {
         selectedReference.style.backgroundColor = '#add8e6';
         selectedReference.dataset.scriptureSelected = 'true';
     }
@@ -1247,7 +1251,37 @@ function showScriptureOccurrence(index) {
     CSS.highlights.set('scripture-active', new Highlight(range));
     // Reuse the mobile Reader tab's selected-range navigation.
     selectedConcordanceRange = range;
-    if (window.matchMedia('(max-width: 700px)').matches) return;
+    document.querySelectorAll('.scripture-context-preview').forEach(preview => {
+        preview.hidden = true;
+    });
+    if (isMobile) {
+        const block = selectedReference.closest('td') || selectedReference.closest('.block');
+        if (block) {
+            const beforeRange = document.createRange();
+            beforeRange.selectNodeContents(block);
+            beforeRange.setEnd(range.startContainer, range.startOffset);
+            const offset = beforeRange.toString().length;
+            const fullText = block.textContent;
+            const selectedText = range.toString();
+            const start = Math.max(0, offset - 85);
+            const end = Math.min(fullText.length, offset + selectedText.length + 85);
+            const before = (start ? '…' : '') + fullText.slice(start, offset);
+            const after = fullText.slice(offset + selectedText.length, end) +
+                (end < fullText.length ? '…' : '');
+            scripturePreview.replaceChildren();
+            const heading = document.createElement('strong');
+            heading.textContent = 'Context';
+            const paragraph = document.createElement('p');
+            paragraph.style.margin = '8px 0 0';
+            const mark = document.createElement('mark');
+            mark.textContent = selectedText;
+            mark.style.backgroundColor = '#add8e6';
+            paragraph.append(document.createTextNode(before), mark, document.createTextNode(after));
+            scripturePreview.append(heading, paragraph);
+            scripturePreview.hidden = false;
+        }
+        return;
+    }
 
     const targetRect = range.getBoundingClientRect();
     const panelRect = panel.getBoundingClientRect();
